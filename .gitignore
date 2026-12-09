@@ -45,3 +45,9 @@ secrets/
 # System files
 .DS_Store
 Thumbs.db
+
+# Repo standards: secrets and IDE artifacts (CLAUDE.md)
+!.env.example
+id_rsa*
+id_ed25519*
+
