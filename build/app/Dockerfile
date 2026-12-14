@@ -35,7 +35,7 @@ CMD ["sh", "-c", "npm run format:check && npm run test:ci"]
 # The image that runs the application: the static files behind the web server.
 # The process runs as the unprivileged user nginx, and the image holds no
 # secret.
-FROM nginx:1.31-alpine@sha256:713fc2ebfd92e8217db451477182ee91944b123d2b1ee9fd5a8c6e91ca6c3a11 AS runtime
+FROM nginx:1.31-alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8 AS runtime
 
 COPY build/nginx/nginx.conf /etc/nginx/nginx.conf
 COPY build/nginx/default.conf.template /etc/nginx/templates/default.conf.template
