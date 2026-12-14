@@ -5,7 +5,7 @@
 # application is copied into the image, so the container needs no mount of the
 # repository.
 
-FROM node:24.22.0-alpine@sha256:44fce696f38ba8c987c4db89954051000bbd05ffd8d8659ba15ed4a8602e937f AS base
+FROM node:24.22.2-alpine@sha256:a34ab6d7f6f4813f4d0c5469d74685604b962fbdbf5793a7bc7b4998ecb867c8 AS base
 
 WORKDIR /app
 
@@ -14,7 +14,7 @@ WORKDIR /app
 FROM base AS deps
 
 COPY package.json package-lock.json ./
-RUN npm ci --no-audit --no-fund
+RUN --mount=type=cache,target=/root/.npm npm ci --no-audit --no-fund
 
 # The build of the application. Its result is the directory of the static files
 # that the web server delivers.
@@ -28,12 +28,14 @@ RUN npm run build
 FROM deps AS test
 
 COPY . .
+RUN npm run format:check && npm run test:ci
+
 CMD ["sh", "-c", "npm run format:check && npm run test:ci"]
 
 # The image that runs the application: the static files behind the web server.
 # The process runs as the unprivileged user nginx, and the image holds no
 # secret.
-FROM nginx:1.31-alpine@sha256:892bb2152464f0c5d8972593a5f5afaf8054552580b699d95f8ff4af08c2d33d AS runtime
+FROM nginx:1.31-alpine@sha256:713fc2ebfd92e8217db451477182ee91944b123d2b1ee9fd5a8c6e91ca6c3a11 AS runtime
 
 COPY build/nginx/nginx.conf /etc/nginx/nginx.conf
 COPY build/nginx/default.conf.template /etc/nginx/templates/default.conf.template
