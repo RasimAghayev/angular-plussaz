@@ -16,7 +16,7 @@ We target **WCAG 2.2 level AA** for every user interface we ship (web UI, docs s
 
 ## How we check
 
-Automated axe-core checks in CI (Playwright), manual keyboard and screen-reader passes before each release.
+Manual keyboard and screen-reader passes before each release. Automated axe-core checks are not in CI yet.
 
 ## Known limitations
 
